@@ -280,13 +280,30 @@
       <div class="section-title reveal">Latest Transmission</div>
       <div class="section-label reveal">Featured</div>
       <div style="max-width: 420px; margin: 0 auto;" class="reveal">
-        <a href="for-the-unmerry.html" class="album-card">
+        <!-- Holiday feature: For the Unmerry shows through Jan 4, 2027; The Last Memory returns automatically on Jan 5 -->
+        <a href="for-the-unmerry.html" class="album-card" id="featHoliday">
           <img src="art/for-the-unmerry.jpg" alt="For the Unmerry" class="album-card-art">
           <div class="album-card-info">
             <div class="album-card-title">For the Unmerry</div>
             <div class="album-card-meta">The Christmas EP · 6 Tracks</div>
           </div>
         </a>
+        <a href="the-last-memory.html" class="album-card" id="featDefault" style="display:none">
+          <img src="Songs/Memory/The Last Memory.png" alt="The Last Memory" class="album-card-art">
+          <div class="album-card-info">
+            <div class="album-card-title">The Last Memory</div>
+            <div class="album-card-meta">Full Album · 11 Tracks</div>
+          </div>
+        </a>
+        <script>
+          (function () {
+            var holidayEnds = new Date(2027, 0, 5); /* Jan 5, 2027, midnight in the visitor's time zone */
+            if (new Date() >= holidayEnds) {
+              document.getElementById('featHoliday').style.display = 'none';
+              document.getElementById('featDefault').style.display = '';
+            }
+          })();
+        </script>
       </div>
     </div>
   </section>
