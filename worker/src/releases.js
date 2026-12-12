@@ -29,7 +29,7 @@ export const RELEASES = {
     name: "Warfront Frequencies: Act I",
     page: "music/warfront-act1.html",
     file: "warfront-frequencies-act-1.zip",
-    price: { test: "price_1Uliy0DnRS2LqkWCxLSg6x36", live: "" },
+    price: { test: "price_1Uliy0DnRS2LqkWCxLSg6x36", live: "price_1UljRBDnRS2LqkWCidzo2tDS" },
   },
   "warfront-act2": {
     usd: "9.99",
