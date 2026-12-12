@@ -15,7 +15,7 @@
    in worker/src/releases.js.
    ============================================================ */
 
-var STORE_URL = "";
+var STORE_URL = "https://hisor-store.nutritiousdeath.workers.dev";
 
 
 /* ---- You shouldn't need to edit below this line. ---- */
