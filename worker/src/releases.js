@@ -78,7 +78,7 @@ export const RELEASES = {
     name: "Ashes of Ascension",
     page: "music/ashes.html",
     file: "ashes-of-ascension.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1UljrsDnRS2LqkWCmclJdRnT" },
   },
   "sparks": {
     usd: "2.99",
