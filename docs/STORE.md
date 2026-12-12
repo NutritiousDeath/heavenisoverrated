@@ -70,18 +70,23 @@ exactly as in the table above.
 
 ### 2. Create the products in Stripe
 
-Do this twice: once with Stripe's **Test mode** switch on, and once with it off
-(live). Stripe keeps test and live products separate.
+Stripe keeps a **sandbox** (for testing, no real money) separate from your live
+account. Products made in one don't carry over to the other.
 
-1. In the Stripe dashboard, go to **Product catalog** and choose **Add product**.
-2. Name it after the release, for example "Ashes of Ascension (Download)".
-3. Add a **one-off** price in USD (for example 14.99).
-4. Save, then copy the Price ID. It starts with `price_`.
-5. Paste it into `worker/src/releases.js`: test Price IDs go in `test: ""`,
-   live ones in `live: ""`.
+**For testing, make just one product in the sandbox:**
 
-A release with an empty Price ID isn't for sale. Its Buy button just leads back
-to the album page.
+1. In the Stripe dashboard, switch to your sandbox.
+2. Go to **Product catalog**, choose **Add product**, and name it
+   "Warfront Frequencies: Act I (Download)".
+3. Add a **one-off** price of 9.99 USD and save.
+4. Copy the Price ID (it starts with `price_`) into `worker/src/releases.js`,
+   in `test: ""` under `"warfront-act1"`.
+
+**For real sales, make every release in your live account** the same way, and
+paste each Price ID into `live: ""` for that release.
+
+A release with no Price ID for the current mode isn't for sale. Its Buy button
+just leads back to the album page.
 
 ### 3. Sign in to Cloudflare
 
@@ -125,8 +130,8 @@ one in your password manager and save it there.
 npx wrangler secret put DOWNLOAD_SECRET
 ```
 
-Then your Stripe secret key. Start with the **test** key (`sk_test_...`), from
-Stripe's **Developers > API keys** page with Test mode on.
+Then your Stripe secret key. Start with the **sandbox** key (`sk_test_...`), from
+the **API keys** page in your Stripe sandbox.
 
 ```
 npx wrangler secret put STRIPE_SECRET_KEY
@@ -137,17 +142,17 @@ npx wrangler secret put STRIPE_SECRET_KEY
 Paste the Worker's address into `STORE_URL` in `js/store.js`, commit and push.
 The Buy buttons appear once GitHub Pages updates.
 
-## Testing in test mode
+## Testing in the sandbox
 
-With the test key set:
+With the sandbox key set:
 
-1. Press Buy Download on an album page.
+1. Press Buy Download on the Warfront Frequencies: Act I page.
 2. Pay with Stripe's test card `4242 4242 4242 4242`, any future date, any CVC.
 3. Check that the thank-you page shows the download and the zip downloads.
-4. In Stripe (Test mode), refund that payment, reload the thank-you page, and
+4. In your Stripe sandbox, refund that payment, reload the thank-you page, and
    check that it now says the purchase was refunded.
 
-No real money moves in test mode.
+No real money moves in the sandbox.
 
 ## Going live
 

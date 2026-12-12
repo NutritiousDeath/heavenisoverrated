@@ -6,15 +6,16 @@
 //  must match the data-buy="..." name on that album's page.
 //
 //  For each release, fill in:
-//    price.test  the Stripe Price ID from TEST mode   (starts with price_)
-//    price.live  the Stripe Price ID from LIVE mode   (starts with price_)
+//    price.test  a Price ID from your Stripe SANDBOX, only needed for
+//                releases you want to test (starts with price_)
+//    price.live  the Price ID from your LIVE Stripe account (starts with price_)
 //    file        the zip's name in the R2 bucket, exactly as uploaded
 //    usd         just a note of the price you set in Stripe. Stripe's
 //                Price decides what buyers pay; changing this changes nothing.
 //
-//  Stripe keeps test and live prices separately, so each release has
-//  two Price IDs. The Worker picks the right one by itself, based on
-//  whether the secret key you set is a test key or a live key.
+//  Stripe keeps sandbox and live prices separately. The Worker picks
+//  the right one by itself, based on whether the secret key you set is
+//  a sandbox (test) key or a live key.
 //
 //  Leave a price "" and that release simply isn't for sale yet:
 //  its Buy button sends people back to the album page.
