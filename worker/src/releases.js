@@ -85,7 +85,7 @@ export const RELEASES = {
     name: "Symphony of Sparks",
     page: "music/sparks.html",
     file: "symphony-of-sparks.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1UljvsDnRS2LqkWCKSpt1ywu" },
   },
 
   // ---- Pills on the Parmesian (pages in pills/) ----
