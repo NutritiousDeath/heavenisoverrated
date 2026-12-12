@@ -64,7 +64,7 @@ export const RELEASES = {
     name: "F.A.F.O.",
     page: "music/fafo.html",
     file: "fafo.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1UljtfDnRS2LqkWCP1saKQjh" },
   },
   "novafide": {
     usd: "1.99",
