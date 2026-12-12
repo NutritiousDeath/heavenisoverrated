@@ -36,7 +36,7 @@ export const RELEASES = {
     name: "Warfront Frequencies: Act II",
     page: "music/warfront-act2.html",
     file: "warfront-frequencies-act-2.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1UljbODnRS2LqkWCV4thHlR8" },
   },
   "warfront-act3": {
     usd: "9.99",
@@ -90,31 +90,38 @@ export const RELEASES = {
 
   // ---- Pills on the Parmesian (pages in pills/) ----
   "pills-darkerside": {
-    usd: "",   // price not decided yet
+    usd: "9.99",
     name: "Pills on the Parmesian: The Darker Side of Life",
     page: "pills/darkerside.html",
     file: "pills-the-darker-side-of-life.zip",
     price: { test: "", live: "" },
   },
   "pills-last-memory": {
-    usd: "",   // price not decided yet
+    usd: "9.99",
     name: "Pills on the Parmesian: The Last Memory",
     page: "pills/the-last-memory.html",
     file: "pills-the-last-memory.zip",
     price: { test: "", live: "" },
   },
   "pills-static": {
-    usd: "",   // price not decided yet
+    usd: "9.99",
     name: "Pills on the Parmesian: Static In My Veins",
     page: "pills/static-in-my-veins.html",
     file: "pills-static-in-my-veins.zip",
     price: { test: "", live: "" },
   },
   "pills-unmerry": {
-    usd: "",   // price not decided yet
+    usd: "9.99",
     name: "Pills on the Parmesian: For the Unmerry",
     page: "pills/for-the-unmerry.html",
     file: "pills-for-the-unmerry.zip",
+    price: { test: "", live: "" },
+  },
+  "pills-hold-the-storm": {
+    usd: "9.99",
+    name: "Pills on the Parmesian: Hold the Storm",
+    page: "pills/hold-the-storm.html",
+    file: "pills-hold-the-storm.zip",
     price: { test: "", live: "" },
   },
 };
