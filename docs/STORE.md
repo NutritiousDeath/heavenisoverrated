@@ -27,7 +27,7 @@ If a purchase is refunded in Stripe, its download links stop working.
 
 | What | Where |
 | --- | --- |
-| Buy buttons | Each page in `music/`, marked `data-buy="..."` |
+| Buy buttons | Each release page in `music/` and `pills/`, marked `data-buy="..."` |
 | Store address (turns the buttons on) | `js/store.js`, the `STORE_URL` line |
 | Thank-you page | `thanks.html` |
 | Refund wording | `contact.html`, the "Purchases & Refunds" section |
@@ -54,6 +54,10 @@ is also the quickest way to pause the store: empty it and push.
 | F.A.F.O. (single) | $1.99 | `fafo.zip` |
 | NovaFide (single) | $1.99 | `novafide.zip` |
 | Symphony of Sparks (2 tracks) | $2.99 | `symphony-of-sparks.zip` |
+| Pills on the Parmesian: The Darker Side of Life (15 tracks) | not decided | `pills-the-darker-side-of-life.zip` |
+| Pills on the Parmesian: The Last Memory (11 tracks) | not decided | `pills-the-last-memory.zip` |
+| Pills on the Parmesian: Static In My Veins (single) | not decided | `pills-static-in-my-veins.zip` |
+| Pills on the Parmesian: For the Unmerry (6-track EP) | not decided | `pills-for-the-unmerry.zip` |
 
 The price a buyer pays is whatever the Stripe Price says. The `usd` notes in
 `releases.js` are only reminders.

@@ -87,4 +87,34 @@ export const RELEASES = {
     file: "symphony-of-sparks.zip",
     price: { test: "", live: "" },
   },
+
+  // ---- Pills on the Parmesian (pages in pills/) ----
+  "pills-darkerside": {
+    usd: "",   // price not decided yet
+    name: "Pills on the Parmesian: The Darker Side of Life",
+    page: "pills/darkerside.html",
+    file: "pills-the-darker-side-of-life.zip",
+    price: { test: "", live: "" },
+  },
+  "pills-last-memory": {
+    usd: "",   // price not decided yet
+    name: "Pills on the Parmesian: The Last Memory",
+    page: "pills/the-last-memory.html",
+    file: "pills-the-last-memory.zip",
+    price: { test: "", live: "" },
+  },
+  "pills-static": {
+    usd: "",   // price not decided yet
+    name: "Pills on the Parmesian: Static In My Veins",
+    page: "pills/static-in-my-veins.html",
+    file: "pills-static-in-my-veins.zip",
+    price: { test: "", live: "" },
+  },
+  "pills-unmerry": {
+    usd: "",   // price not decided yet
+    name: "Pills on the Parmesian: For the Unmerry",
+    page: "pills/for-the-unmerry.html",
+    file: "pills-for-the-unmerry.zip",
+    price: { test: "", live: "" },
+  },
 };
