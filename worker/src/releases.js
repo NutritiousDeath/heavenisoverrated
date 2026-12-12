@@ -94,7 +94,7 @@ export const RELEASES = {
     name: "Pills on the Parmesian: The Darker Side of Life",
     page: "pills/darkerside.html",
     file: "pills-the-darker-side-of-life.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1UljybDnRS2LqkWCNh9Uf0UU" },
   },
   "pills-last-memory": {
     usd: "9.99",
