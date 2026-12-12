@@ -108,7 +108,7 @@ export const RELEASES = {
     name: "Pills on the Parmesian: Static In My Veins",
     page: "pills/static-in-my-veins.html",
     file: "pills-static-in-my-veins.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1Ulk5YDnRS2LqkWC16cYwfce" },
   },
   "pills-unmerry": {
     usd: "9.99",
@@ -122,6 +122,6 @@ export const RELEASES = {
     name: "Pills on the Parmesian: Hold the Storm",
     page: "pills/hold-the-storm.html",
     file: "pills-hold-the-storm.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1Ulk7zDnRS2LqkWCzOf8J1XZ" },
   },
 };
