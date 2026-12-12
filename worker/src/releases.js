@@ -60,14 +60,14 @@ export const RELEASES = {
     price: { test: "", live: "" },
   },
   "fafo": {
-    usd: "",   // single: price not decided yet
+    usd: "1.99",
     name: "F.A.F.O.",
     page: "music/fafo.html",
     file: "fafo.zip",
     price: { test: "", live: "" },
   },
   "novafide": {
-    usd: "",   // single: price not decided yet
+    usd: "1.99",
     name: "NovaFide",
     page: "music/novafide.html",
     file: "novafide.zip",
@@ -81,7 +81,7 @@ export const RELEASES = {
     price: { test: "", live: "" },
   },
   "sparks": {
-    usd: "",   // 2-track release: price not decided yet
+    usd: "2.99",
     name: "Symphony of Sparks",
     page: "music/sparks.html",
     file: "symphony-of-sparks.zip",

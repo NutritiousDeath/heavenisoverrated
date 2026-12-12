@@ -51,9 +51,9 @@ is also the quickest way to pause the store: empty it and push.
 | Destined Metal | $9.99 | `destined-metal.zip` |
 | The End of Everything | $14.99 | `the-end-of-everything.zip` |
 | Ashes of Ascension | $14.99 | `ashes-of-ascension.zip` |
-| F.A.F.O. (single) | not decided | `fafo.zip` |
-| NovaFide (single) | not decided | `novafide.zip` |
-| Symphony of Sparks (2 tracks) | not decided | `symphony-of-sparks.zip` |
+| F.A.F.O. (single) | $1.99 | `fafo.zip` |
+| NovaFide (single) | $1.99 | `novafide.zip` |
+| Symphony of Sparks (2 tracks) | $2.99 | `symphony-of-sparks.zip` |
 
 The price a buyer pays is whatever the Stripe Price says. The `usd` notes in
 `releases.js` are only reminders.
