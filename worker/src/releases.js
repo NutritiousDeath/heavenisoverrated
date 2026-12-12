@@ -101,7 +101,7 @@ export const RELEASES = {
     name: "Pills on the Parmesian: The Last Memory",
     page: "pills/the-last-memory.html",
     file: "pills-the-last-memory.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1Ulk0kDnRS2LqkWC9SqisicJ" },
   },
   "pills-static": {
     usd: "9.99",
