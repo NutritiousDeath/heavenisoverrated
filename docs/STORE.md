@@ -56,9 +56,9 @@ is also the quickest way to pause the store: empty it and push.
 | Symphony of Sparks (2 tracks) | $2.99 | `symphony-of-sparks.zip` |
 | Pills on the Parmesian: The Darker Side of Life (15 tracks) | $9.99 | `pills-the-darker-side-of-life.zip` |
 | Pills on the Parmesian: The Last Memory (11 tracks) | $9.99 | `pills-the-last-memory.zip` |
-| Pills on the Parmesian: Static In My Veins (single) | $9.99 | `pills-static-in-my-veins.zip` |
+| Pills on the Parmesian: Static In My Veins (single) | $1.99 | `pills-static-in-my-veins.zip` |
 | Pills on the Parmesian: For the Unmerry (6-track EP) | $9.99 | `pills-for-the-unmerry.zip` |
-| Pills on the Parmesian: Hold the Storm (single) | $9.99 | `pills-hold-the-storm.zip` |
+| Pills on the Parmesian: Hold the Storm (single) | $1.99 | `pills-hold-the-storm.zip` |
 
 The price a buyer pays is whatever the Stripe Price says. The `usd` notes in
 `releases.js` are only reminders.
