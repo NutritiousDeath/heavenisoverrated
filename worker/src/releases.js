@@ -50,7 +50,7 @@ export const RELEASES = {
     name: "Destined Metal",
     page: "music/destined-metal.html",
     file: "destined-metal.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1Uljn0DnRS2LqkWCMSgQe1Rr" },
   },
   "eoe": {
     usd: "14.99",
