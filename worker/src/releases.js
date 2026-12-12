@@ -57,7 +57,7 @@ export const RELEASES = {
     name: "The End of Everything",
     page: "music/eoe.html",
     file: "the-end-of-everything.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1Uljo3DnRS2LqkWCCkNubE0j" },
   },
   "fafo": {
     usd: "1.99",
