@@ -115,7 +115,7 @@ export const RELEASES = {
     name: "Pills on the Parmesian: For the Unmerry",
     page: "pills/for-the-unmerry.html",
     file: "pills-for-the-unmerry.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1Ulk6cDnRS2LqkWC2VduqLJk" },
   },
   "pills-hold-the-storm": {
     usd: "9.99",
