@@ -71,7 +71,7 @@ export const RELEASES = {
     name: "NovaFide",
     page: "music/novafide.html",
     file: "novafide.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1UljukDnRS2LqkWCQu3sQNtH" },
   },
   "ashes": {
     usd: "14.99",
