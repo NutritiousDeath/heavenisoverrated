@@ -43,7 +43,7 @@ export const RELEASES = {
     name: "Warfront Frequencies: Act III",
     page: "music/warfront-act3.html",
     file: "warfront-frequencies-act-3.zip",
-    price: { test: "", live: "" },
+    price: { test: "", live: "price_1UljjZDnRS2LqkWCpUosDS69" },
   },
   "destined-metal": {
     usd: "9.99",
