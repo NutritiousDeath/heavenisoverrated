@@ -377,3 +377,6 @@ body::after {
   text-shadow: none;
   letter-spacing: normal;
 }
+/* ── STORE ── */
+/* Buy buttons stay hidden until the store is switched on (js/store.js). */
+.action-btn[hidden] { display: none !important; }

@@ -64,6 +64,11 @@
       </div>
 
       <div class="action-row reveal" style="margin-top: 30px;">
+        <!-- Buy button: hidden until STORE_URL is set in js/store.js. Price and zip for "pills-darkerside" are in worker/src/releases.js. -->
+        <a href="#" hidden data-buy="pills-darkerside" class="action-btn primary">
+          <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          Buy Download
+        </a>
         <a href="https://open.spotify.com/artist/7IhJ7O5P0g5elrLUP2YHiS?si=PZLO5FAPT8Cu5DOeZB-oLQ" target="_blank" rel="noopener" class="action-btn">Spotify</a>
         <a href="https://music.apple.com/us/artist/pills-on-the-parmesian/1893760850" target="_blank" rel="noopener" class="action-btn">Apple Music</a>
         <a href="https://www.amazon.com/music/player/artists/B0GPMFJBJ1/pills-on-the-parmesian" target="_blank" rel="noopener" class="action-btn">Amazon Music</a>
@@ -178,5 +183,6 @@
     navLinks.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { if (navLinks.classList.contains('open')) toggleNav(); }); });
   </script>
 
+  <script src="../js/store.js"></script>
 </body>
 </html>

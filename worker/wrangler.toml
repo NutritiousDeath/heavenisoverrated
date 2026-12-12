@@ -1,0 +1,32 @@
+# Cloudflare settings for the store Worker.
+# Secret keys do NOT go in this file. Set them with:
+#   npx wrangler secret put STRIPE_SECRET_KEY
+#   npx wrangler secret put DOWNLOAD_SECRET
+
+name = "hisor-store"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# The private bucket that holds one zip per release.
+# If you name your bucket something else, change bucket_name to match.
+[[r2_buckets]]
+binding = "RELEASES_BUCKET"
+bucket_name = "hisor-releases"
+
+[vars]
+# Where the site lives. Buyers are sent back here after checkout.
+SITE_URL = "https://heavenisoverrated.com"
+
+# Sites allowed to ask for download links (the thank-you page).
+ALLOWED_ORIGINS = "https://heavenisoverrated.com,https://www.heavenisoverrated.com"
+
+# How long one download link works, in hours.
+LINK_HOURS = "24"
+
+# How many days after buying someone can get fresh links from
+# their thank-you page.
+DOWNLOAD_DAYS = "30"
+
+# "on" asks Stripe Tax to add sales tax / VAT at checkout.
+# Only switch this on after turning on Stripe Tax in your Stripe dashboard.
+STRIPE_TAX = "off"

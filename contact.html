@@ -70,6 +70,21 @@
       opacity: 0.7;
       text-align: center;
     }
+    .purchases {
+      max-width: 620px;
+      margin: 70px auto 0;
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid rgba(107,90,62,0.2);
+    }
+    .purchases p {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--cream);
+      opacity: 0.7;
+      margin-top: 16px;
+    }
+    .purchases a { color: var(--gold); text-decoration: none; }
     .contact-note {
       text-align: center;
       max-width: 500px;
@@ -144,6 +159,13 @@
       </div>
 
       <p class="contact-note reveal">Want to talk shop, collab, or just tell me which track hit you the hardest? Hit me up.</p>
+
+      <!-- Purchases & refunds. Stripe expects a site that sells to say how refunds work. -->
+      <div class="purchases reveal" id="purchases">
+        <div class="section-label">Purchases &amp; Refunds</div>
+        <p>Downloads bought on this site are sold by Heaven is Overrated and paid through Stripe. After you pay, you're taken to a page with your download link. Reloading that page gives you a fresh link for 30 days.</p>
+        <p>Because these are digital downloads, sales are final once a file has been downloaded. If a download doesn't work, you were charged twice, or something else went wrong, email <a href="mailto:contact@heavenisoverrated.com">contact@heavenisoverrated.com</a> within 14 days with your Stripe receipt and I'll fix it or refund you.</p>
+      </div>
     </div>
   </section>
 

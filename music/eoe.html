@@ -67,6 +67,11 @@
       </div>
 
       <div class="action-row reveal" style="margin-top: 30px;">
+        <!-- Buy button: hidden until STORE_URL is set in js/store.js. Price and zip for "eoe" are in worker/src/releases.js. -->
+        <a href="#" hidden data-buy="eoe" class="action-btn primary">
+          <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+          Buy Download
+        </a>
         <a href="#" class="action-btn primary">Spotify</a>
         <a href="#" class="action-btn">Apple Music</a>
         <a href="#" class="action-btn">Amazon Music</a>
@@ -193,5 +198,6 @@
     navLinks.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { if (navLinks.classList.contains('open')) toggleNav(); }); });
   </script>
 
+  <script src="../js/store.js"></script>
 </body>
 </html>

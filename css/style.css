@@ -372,3 +372,7 @@ body::before {
   .footer { padding: 40px 16px 30px; }
   .footer-logo { font-size: 0.8rem; letter-spacing: 3px; }
 }
+
+/* ── STORE ── */
+/* Buy buttons stay hidden until the store is switched on (js/store.js). */
+.action-btn[hidden], .fafo-action-btn[hidden] { display: none !important; }
