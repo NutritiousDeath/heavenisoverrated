@@ -21,7 +21,9 @@ public.
 8. Stripe pays the money out to the bank account connected in Stripe. There is no
    minimum payout amount to reach.
 
-If a purchase is refunded in Stripe, its download links stop working.
+If a purchase is refunded in Stripe, its download links stop working. A free
+order made with a 100% off gift code downloads the same way (see "Give an album
+away free" below).
 
 ## Where everything lives
 
@@ -192,6 +194,25 @@ Their download links stop working.
 Checkout Session ID (starts with `cs_live_`). Send them
 `https://heavenisoverrated.com/thanks.html?session_id=` followed by that ID. It
 works for 30 days after they bought. After that, email them the files.
+
+**Give an album away free (gift code).** Checkout has an "Add promotion code"
+box. A 100% off code makes the order free: Stripe skips the card, and the
+person gets the normal thank-you page and download.
+
+1. Stripe dashboard (live, not the sandbox), **Product catalog**, **Coupons**, **+ New**.
+2. Name it (for example "Gift"), type **Percentage discount**, **100**% off,
+   duration **Once**.
+3. Optional: under **Apply to specific products**, pick the album, so the code
+   only works for that one.
+4. Turn on **Use customer-facing promotion codes**, type a code (for example
+   `GIFT-ASHES-01`), and tick **Limit the number of times this code can be
+   redeemed** with **1**. Add an expiration date if you like.
+5. **Create coupon**, then send the person the album page and the code.
+
+A one-use code stops working once it's used, so a shared code can't spread.
+To cancel a code before it's used, open the coupon and archive the code. Free
+orders show in Stripe under **Payments**, in the no-cost orders tab. To resend a
+lost link for one, find its Checkout Session ID there.
 
 **Change a price.** In Stripe, add a new price to the product and archive the old
 one. Put the new Price ID in `releases.js`, then run `npx wrangler deploy`.
