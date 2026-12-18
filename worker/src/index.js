@@ -12,7 +12,8 @@
 //                        After paying, Stripe sends the buyer to
 //                        thanks.html on the site. That page calls this
 //                        route. It asks Stripe "was this really paid?"
-//                        and, if yes, hands back a download link that
+//                        (or made free with a 100% off gift code) and,
+//                        if yes, hands back a download link that
 //                        works for a limited time (LINK_HOURS).
 //
 //   /file?...            The download link itself. It is signed, so it
@@ -75,12 +76,17 @@ async function handleBuy(slug, env) {
     cancel_url: siteUrl(env, release.page),
     "metadata[release]": slug,
     "payment_intent_data[metadata][release]": slug,
+    // Shows an "Add promotion code" box on Stripe's checkout page. A 100% off
+    // code (a gift code) makes the order free, and Stripe skips the card.
+    allow_promotion_codes: "true",
   };
   if (String(env.STRIPE_TAX || "").toLowerCase() === "on") {
     params["automatic_tax[enabled]"] = "true";
   }
 
-  const session = await stripe(env, "POST", "/v1/checkout/sessions", params);
+  // Free orders need Stripe API version 2023-08-16 or later, so this call
+  // names a version instead of relying on the account's default.
+  const session = await stripe(env, "POST", "/v1/checkout/sessions", params, CHECKOUT_API_VERSION);
   return Response.redirect(session.url, 303);
 }
 
@@ -115,7 +121,11 @@ async function handleDownload(request, url, env) {
   const release = slug && RELEASES[slug];
   if (!release) return json({ ok: false, reason: "not_found" }, 404, cors);
 
-  if (session.status !== "complete" || session.payment_status !== "paid") {
+  // "paid" is a normal purchase. "no_payment_required" is a free order from
+  // a 100% off gift code; Stripe makes no payment for it, so there is nothing
+  // to refund and the refund check below simply finds no charge.
+  const settled = session.payment_status === "paid" || session.payment_status === "no_payment_required";
+  if (session.status !== "complete" || !settled) {
     return json({ ok: false, reason: "unpaid", release: release.name }, 402, cors);
   }
 
@@ -203,11 +213,15 @@ function siteUrl(env, page) {
   return base + "/" + page.replace(/^\/+/, "");
 }
 
-async function stripe(env, method, path, params) {
+// Stripe API version for creating checkout pages (see handleBuy).
+const CHECKOUT_API_VERSION = "2024-06-20";
+
+async function stripe(env, method, path, params, apiVersion) {
   const init = {
     method,
     headers: { Authorization: "Bearer " + env.STRIPE_SECRET_KEY },
   };
+  if (apiVersion) init.headers["Stripe-Version"] = apiVersion;
   if (params) {
     init.headers["Content-Type"] = "application/x-www-form-urlencoded";
     init.body = new URLSearchParams(params).toString();
