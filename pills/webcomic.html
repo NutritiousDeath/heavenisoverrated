@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA Pills on the Parmesian</title>
+  <meta name="description" content="The official Aura webcomic from Pills on the Parmesian.">
+  <meta name="theme-color" content="#050308">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pills.css">
+  <link rel="stylesheet" href="css/webcomic.css">
+</head>
+<body class="webcomic-page">
+<div class="nav-overlay" id="navOverlay"></div>
+  <nav class="nav scrolled" id="nav">
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="music.html">Music</a>
+      <a href="videos.html">Videos</a>
+      <a href="webcomic.html" class="active" aria-current="page">Webcomic</a>
+      <a href="about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../home.html">Heaven is Overrated</a>
+    </div>
+  </nav>
+<main id="main-content">
+  <section class="comic-hero" aria-labelledby="comic-title">
+    <div class="comic-hero-bg" aria-hidden="true"></div>
+    <div class="comic-hero-content">
+      <p class="comic-eyebrow">Pills on the Parmesian presents</p>
+      <div class="comic-status"><span class="comic-status-dot" aria-hidden="true"></span> In development</div>
+      <h1 class="comic-title" id="comic-title">AURA <span></h1>
+      <p class="comic-subtitle">An original webcomic</p>
+      <p class="comic-description">Behind the designation Unit 0331 is a life that existed before ATLAS. In a world built on obedience, Aura's story explores identity, memory and the struggle for control.</p>
+      <div class="action-row">
+        <a class="action-btn" href="#chapters">Chapter archive</a>
+        <a class="action-btn" href="music.html">Explore the music</a>
+      </div>
+    </div>
+  </section>
+  <div class="signal-divider" aria-hidden="true"><svg viewBox="0 0 240 20"><path d="M0,10 L40,10 L48,2 L56,18 L64,10 L100,10 L108,4 L116,16 L124,10 L160,10 L168,2 L176,18 L184,10 L240,10"/></svg></div>
+  <section class="comic-section" id="chapters" aria-labelledby="archive-title">
+    <div class="comic-container">
+      <h2 class="section-title" id="archive-title">Chapter Archive</h2>
+      <p class="section-label">The story begins soon</p>
+      <div class="comic-coming-soon">
+        <h3>Coming Soon</h3>
+        <p>The first chapter is in development. Return here for future releases and the official webcomic reader.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+    <div class="footer-logo">Pills on the Parmesian</div>
+    <div class="footer-sub">&copy; 2026 &mdash; All Rights Reserved</div>
+    <div class="footer-crosslink"><a href="../home.html">&larr; Heaven is Overrated</a></div>
+  </footer>
+<script>
+    var nav = document.getElementById('nav');
+    window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 80); });
+    var reveals = document.querySelectorAll('.reveal');
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.15 });
+    reveals.forEach(function(el) { observer.observe(el); });
+
+    var hamburger = document.getElementById('navHamburger');
+    var navLinks = document.getElementById('navLinks');
+    var navOverlay = document.getElementById('navOverlay');
+    function toggleNav() {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+      if (navLinks.classList.contains('open')) {
+        navOverlay.style.display = 'block';
+        setTimeout(function(){ navOverlay.classList.add('visible'); }, 10);
+      } else {
+        navOverlay.classList.remove('visible');
+        setTimeout(function(){ navOverlay.style.display = 'none'; }, 300);
+      }
+    }
+    hamburger.addEventListener('click', toggleNav);
+    navOverlay.addEventListener('click', toggleNav);
+    navLinks.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { if (navLinks.classList.contains('open')) toggleNav(); }); });
+  </script>
+</body>
+</html>
