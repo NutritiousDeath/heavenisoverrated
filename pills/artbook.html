@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AURA — The Art Book · Pills on the Parmesian</title>
+  <meta name="description" content="The Aura art book from Pills on the Parmesian: the woman before the signal, the resonance ATLAS couldn't erase, and the violet light falling through a red city.">
+  <meta name="theme-color" content="#050308">
+  <meta property="og:title" content="AURA — The Art Book">
+  <meta property="og:description" content="The signal survives. An art book from Pills on the Parmesian.">
+  <meta property="og:image" content="art/artbook/violet-descent.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/pills.css">
+  <link rel="stylesheet" href="css/artbook.css">
+</head>
+<body class="artbook-page">
+<div class="nav-overlay" id="navOverlay"></div>
+  <nav class="nav" id="nav">
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="music.html">Music</a>
+      <a href="videos.html">Videos</a>
+      <a href="webcomic.html">Webcomic</a>
+      <a href="artbook.html" class="active" aria-current="page">Art Book</a>
+      <a href="about.html">About</a>
+      <a href="../contact.html">Contact</a>
+      <a href="../home.html">Heaven is Overrated</a>
+    </div>
+  </nav>
+
+<main id="main-content">
+  <section class="ab-hero" aria-labelledby="ab-title">
+    <div class="ab-hero-content">
+      <p class="ab-eyebrow">Pills on the Parmesian presents</p>
+      <h1 class="ab-title" id="ab-title">AURA</h1>
+      <p class="ab-subtitle">The Art Book</p>
+      <p class="ab-lede">A woman whose name was erased. A violet resonance nobody could explain. A red city that never stopped watching. These are the pictures of the signal that survived.</p>
+      <div class="action-row">
+        <a class="action-btn primary" href="#before">Open the book</a>
+        <a class="action-btn" href="about.html">Read her story</a>
+      </div>
+    </div>
+  </section>
+
+  <nav class="ab-index" aria-label="Chapters" id="abIndex"></nav>
+  <div class="signal-divider" aria-hidden="true"><svg viewBox="0 0 240 20"><path d="M0,10 L40,10 L48,2 L56,18 L64,10 L100,10 L108,4 L116,16 L124,10 L160,10 L168,2 L176,18 L184,10 L240,10"/></svg></div>
+
+  <div id="abChapters"></div>
+
+  <section class="ab-closing reveal">
+    <p class="signal-glitch signal-glitch-static" data-text="The signal survives.">The signal survives.</p>
+    <p>Her story continues in the music and in the upcoming webcomic.</p>
+    <div class="action-row">
+      <a class="action-btn" href="music.html">Explore the music</a>
+      <a class="action-btn" href="webcomic.html">The webcomic</a>
+    </div>
+  </section>
+</main>
+
+<div class="ab-lightbox" id="abLightbox" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="ab-lb-btn ab-lb-close" id="abClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <button class="ab-lb-btn ab-lb-prev" id="abPrev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <figure class="ab-lb-figure">
+    <img class="ab-lb-img" id="abImg" alt="">
+    <figcaption class="ab-lb-cap">
+      <div class="ab-lb-title" id="abCapTitle"></div>
+      <div class="ab-lb-text" id="abCapText"></div>
+      <div class="ab-lb-count" id="abCount"></div>
+    </figcaption>
+  </figure>
+  <button class="ab-lb-btn ab-lb-next" id="abNext" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+</div>
+
+<footer class="footer">
+    <div class="footer-logo">Pills on the Parmesian</div>
+    <div class="footer-sub">&copy; 2026 &mdash; All Rights Reserved</div>
+    <div class="footer-crosslink"><a href="../home.html">&larr; Heaven is Overrated</a></div>
+  </footer>
+
+<script>
+/* ─────────────────────────────────────────────
+   ART BOOK DATA: edit text and order here.
+   Images live in art/artbook/<file>.webp with a <file>-thumb.webp beside it.
+   layout:  mosaic | portraits | row | strip   (see css/artbook.css)
+   size:    "wide" (mosaic only; spans 2x2)
+   ───────────────────────────────────────────── */
+var BOOK = [
+  {
+    id: 'before', num: 'I', label: 'Chapter I · Memory', tone: 'memory',
+    title: 'Before the Signal',
+    intro: 'Before the designation. Before the violet light. There was a woman with friends who laughed too loud, a table by the window, and a song everyone knew the words to. ATLAS took her name. It never took all of her.',
+    groups: [
+      { layout: 'mosaic', items: [
+        { file: 'boulevard',    size: 'wide', title: 'New Year’s Eve', text: 'The city still celebrated, once. Fireworks instead of floodlights.' },
+        { file: 'laughter',     title: 'Winter Tavern', text: 'The kind of laughter you don’t know you’ll miss.' },
+        { file: 'toast',        title: 'To Old Friends', text: 'Glasses up. Nobody counting the cameras yet.' },
+        { file: 'snow-friends', title: 'Outside, in the Snow', text: 'Two cups of something warm and nowhere else to be.' },
+        { file: 'memory-laugh', title: 'Closer Than Sisters', text: 'A face she should know. A name that won’t come back.' },
+        { file: 'keepsake',     title: 'The Keepsake', text: 'A photograph is a promise that it really happened.' },
+        { file: 'photograph',   size: 'wide', title: 'Faces in Sepia', text: 'Everyone in this picture is gone. Or she is.' },
+        { file: 'window',       title: 'Her Reflection', text: 'The glass shows someone she almost recognizes.' },
+        { file: 'unforgotten',  title: 'Unforgotten', text: 'For a moment, the memory is louder than the static.' },
+        { file: 'ghost-tavern', size: 'wide', title: 'The Ghosts at the Table', text: 'They still save her a seat.' },
+        { file: 'countdown',    title: 'Three. Two. One.', text: 'A room full of strangers counting down together.' },
+        { file: 'new-year',     title: 'Happy New Year', text: 'She turns to look for someone who isn’t there.' },
+        { file: 'reunion',      title: 'A Tender Reunion', text: 'Memory is the only place they can still meet.' },
+        { file: 'fingertips',   size: 'wide', title: 'Fingertips', text: 'Close enough to reach. Never close enough to hold.' },
+        { file: 'empty-chair',  title: 'The Empty Chair', text: 'Some absences take up more space than people.' },
+        { file: 'reflection',   title: 'Violet Reflection', text: 'Eyes closed. Still listening for the song.' },
+        { file: 'midnight-piano', title: 'Midnight', text: 'She walks away from the piano before the last note. It follows her anyway.' },
+        { file: 'piano-hall',   title: 'Auld Lang Syne', text: 'Should old acquaintance be forgot? She’s trying not to.' }
+      ]}
+    ]
+  },
+  {
+    id: 'signal', num: 'II', label: 'Chapter II · Resonance', tone: 'signal',
+    title: 'Subject Aura',
+    intro: 'The engineers had a word for the impossible violet resonance leaking through every fracture: an aura. The designation escaped the classified files and spread through the resistance in whispers. It is the only name she has left.',
+    groups: [
+      { layout: 'portraits', items: [
+        { file: 'violet-eyed', title: 'Violet-Eyed', text: 'Fiber-optic strands, engineered to carry orders. Now they carry her.' },
+        { file: 'mercenary',   title: 'Neon Mercenary', text: 'Built to obey. Rebuilt to choose.' },
+        { file: 'violet-glow', title: 'The Glow', text: 'Purple light, leaking through everything they tried to seal.' },
+        { file: 'portrait',    title: 'Unmasked', text: 'No armor. No signal. Just a woman who remembers she was one.' },
+        { file: 'mandala',     title: 'Mechanical Mandala', text: 'Every scar on the plating is a map of where she fought back.' },
+        { file: 'command',     title: 'F.A.F.O. // AURA', text: 'The ghost of the resistance, standing her watch.' }
+      ]},
+      { layout: 'row', items: [
+        { file: 'candlelight',   title: 'By Candlelight', text: 'Even a signal needs somewhere quiet to come home to.' },
+        { file: 'purple-winter', title: 'Purple Winter', text: 'Old photographs. Older wounds.' },
+        { file: 'fireworks',     title: 'Tears Beneath the Fireworks', text: 'The sky celebrates. She remembers.' }
+      ]},
+      { layout: 'strip', items: [
+        { file: 'turnaround', title: 'Character Turnaround', text: 'Aura from every angle: the design reference behind the signal.' }
+      ]}
+    ]
+  },
+  {
+    id: 'atlas', num: 'III', label: 'Chapter III · Descent', tone: 'atlas',
+    title: 'Above ATLAS',
+    intro: 'A city lit red from end to end. Compliance on every screen, a drone on every corner. And one violet signal falling through all of it.',
+    groups: [
+      { layout: 'mosaic', items: [
+        { file: 'overlook',        size: 'wide', title: 'The Megacity', text: 'From up here, ATLAS looks almost peaceful. That’s the lie.' },
+        { file: 'freefall',        title: 'Freefall', text: 'No parachute. No orders. No way back.' },
+        { file: 'landing',         title: 'Impact', text: 'Rain on the rooftops, red in every window. She lands anyway.' },
+        { file: 'violet-descent',  title: 'Violet Descent', text: 'The only color ATLAS never approved.' },
+        { file: 'crimson-descent', title: 'Through the Red', text: 'Every tower is watching. Let them.' },
+        { file: 'new-dawn',        title: 'A New Dawn', text: 'What she fights for: one morning worth remembering.' }
+      ]}
+    ]
+  }
+];
+
+/* ── RENDER ── */
+(function () {
+  var chaptersEl = document.getElementById('abChapters');
+  var indexEl = document.getElementById('abIndex');
+  var flat = [];
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  BOOK.forEach(function (ch) {
+    indexEl.insertAdjacentHTML('beforeend', '<a href="#' + ch.id + '"><span>' + ch.num + '</span>' + esc(ch.title) + '</a>');
+    var html = '<section class="ab-chapter" id="' + ch.id + '" data-tone="' + ch.tone + '" aria-labelledby="' + ch.id + '-title"><div class="ab-container">' +
+      '<header class="ab-chapter-head reveal"><div class="ab-chapter-num" aria-hidden="true">' + ch.num + '</div>' +
+      '<p class="ab-chapter-label">' + esc(ch.label) + '</p>' +
+      '<h2 class="ab-chapter-title" id="' + ch.id + '-title">' + esc(ch.title) + '</h2>' +
+      '<p class="ab-chapter-intro">' + esc(ch.intro) + '</p></header>';
+    ch.groups.forEach(function (g) {
+      html += '<div class="ab-group reveal"><div class="ab-grid ' + g.layout + '">';
+      g.items.forEach(function (it) {
+        var i = flat.length;
+        flat.push(it);
+        html += '<button class="ab-tile' + (it.size ? ' ' + it.size : '') + '" data-i="' + i + '" aria-label="View ' + esc(it.title) + '">' +
+          '<img src="art/artbook/' + it.file + '-thumb.webp" alt="' + esc(it.title + '. ' + it.text) + '" loading="lazy" decoding="async">' +
+          '<span class="ab-tile-cap">' + esc(it.title) + '</span></button>';
+      });
+      html += '</div></div>';
+    });
+    html += '</div></section>';
+    chaptersEl.insertAdjacentHTML('beforeend', html);
+  });
+
+  /* ── LIGHTBOX ── */
+  var lb = document.getElementById('abLightbox');
+  var img = document.getElementById('abImg');
+  var capT = document.getElementById('abCapTitle');
+  var capX = document.getElementById('abCapText');
+  var count = document.getElementById('abCount');
+  var cur = 0, lastFocus = null;
+
+  function show(i) {
+    cur = (i + flat.length) % flat.length;
+    var it = flat[cur];
+    img.classList.remove('loaded');
+    img.onload = function () { img.classList.add('loaded'); };
+    img.src = 'art/artbook/' + it.file + '.webp';
+    img.alt = it.title + '. ' + it.text;
+    capT.textContent = it.title;
+    capX.textContent = it.text;
+    count.textContent = (cur + 1) + ' / ' + flat.length;
+    [cur + 1, cur - 1].forEach(function (n) { var p = flat[(n + flat.length) % flat.length]; (new Image()).src = 'art/artbook/' + p.file + '.webp'; });
+  }
+  function open(i) {
+    lastFocus = document.activeElement;
+    lb.hidden = false; lb.classList.add('open');
+    document.body.classList.add('ab-locked');
+    show(i);
+    document.getElementById('abClose').focus();
+  }
+  function close() {
+    lb.classList.remove('open'); lb.hidden = true;
+    document.body.classList.remove('ab-locked');
+    if (lastFocus) lastFocus.focus();
+  }
+
+  chaptersEl.addEventListener('click', function (e) {
+    var t = e.target.closest('.ab-tile');
+    if (t) open(parseInt(t.getAttribute('data-i'), 10));
+  });
+  document.getElementById('abClose').addEventListener('click', close);
+  document.getElementById('abPrev').addEventListener('click', function () { show(cur - 1); });
+  document.getElementById('abNext').addEventListener('click', function () { show(cur + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') show(cur + 1);
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'Tab') {
+      var f = lb.querySelectorAll('button'); var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  var sx = null;
+  lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+  });
+})();
+
+/* ── SHARED PAGE BEHAVIOR (same as other Pills pages) ── */
+var nav = document.getElementById('nav');
+window.addEventListener('scroll', function() { nav.classList.toggle('scrolled', window.scrollY > 80); });
+var reveals = document.querySelectorAll('.reveal');
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+}, { threshold: 0.08 });
+reveals.forEach(function(el) { observer.observe(el); });
+
+var hamburger = document.getElementById('navHamburger');
+var navLinks = document.getElementById('navLinks');
+var navOverlay = document.getElementById('navOverlay');
+function toggleNav() {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('open');
+  if (navLinks.classList.contains('open')) {
+    navOverlay.style.display = 'block';
+    setTimeout(function(){ navOverlay.classList.add('visible'); }, 10);
+  } else {
+    navOverlay.classList.remove('visible');
+    setTimeout(function(){ navOverlay.style.display = 'none'; }, 300);
+  }
+}
+hamburger.addEventListener('click', toggleNav);
+navOverlay.addEventListener('click', toggleNav);
+navLinks.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { if (navLinks.classList.contains('open')) toggleNav(); }); });
+</script>
+</body>
+</html>
