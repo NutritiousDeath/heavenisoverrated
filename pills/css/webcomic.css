@@ -47,7 +47,7 @@
 .webcomic-page .comic-coming-soon p { max-width: 600px; margin: 0 auto; color: var(--silver); }
 .webcomic-page a:focus-visible, .webcomic-page button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 5px; }
 @media (max-width: 768px) {
-  .webcomic-page .comic-hero { min-height: 90vh; padding: 160px 24px 60px; align-items: flex-end; background-position: center top; background-image: linear-gradient(0deg,#050308 0%,rgba(5,3,8,.85) 35%,rgba(5,3,8,.1) 100%),url('../art/Aura-comic.png'); }
+  .webcomic-page .comic-hero { min-height: 90vh; padding: 160px 24px 60px; align-items: flex-end; background-position: center top; background-image: linear-gradient(0deg,#050308 0%,rgba(5,3,8,.85) 35%,rgba(5,3,8,.1) 100%),url('../art/Aura-comic.webp'); }
   .webcomic-page .comic-section { padding: 50px 20px; }
   .webcomic-page .comic-chapter-grid { gap: 20px; }
   .webcomic-page .comic-hero .action-row { flex-direction: column; align-items: stretch; }
