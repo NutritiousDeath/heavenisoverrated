@@ -124,4 +124,11 @@ export const RELEASES = {
     file: "pills-hold-the-storm.zip",
     price: { test: "", live: "price_1Ulk7zDnRS2LqkWCzOf8J1XZ" },
   },
+  "pills-aura-book": {
+    usd: "",
+    name: "AURA: The Signal That Survives (Art Book)",
+    page: "pills/artbook.html",
+    file: "pills-aura-art-book.zip",
+    price: { test: "", live: "price_1UoslxDnRS2LqkWCAG8SCp0J" },
+  },
 };

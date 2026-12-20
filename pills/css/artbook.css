@@ -51,6 +51,7 @@
 /* ── GALLERY GRIDS ──
    mosaic   : 3-col grid; "wide" tiles span 2x2. Keep (singles + 4*wides) a multiple of 3.
    portraits: 3-col grid of 2:3 tiles
+   squares  : 2-col grid of square tiles
    row      : 3-col grid of 16:9 tiles
    strip    : one full-width image, never cropped                                   */
 .artbook-page .ab-group + .ab-group { margin-top: var(--ab-gap); }
@@ -62,6 +63,8 @@
 .artbook-page .ab-grid.mosaic .ab-tile.wide { grid-column: span 2; grid-row: span 2; }
 .artbook-page .ab-grid.portraits .ab-tile { aspect-ratio: 2 / 3; }
 .artbook-page .ab-grid.row .ab-tile { aspect-ratio: 16 / 9; }
+.artbook-page .ab-grid.squares { grid-template-columns: repeat(2, 1fr); max-width: 980px; margin: 0 auto; }
+.artbook-page .ab-grid.squares .ab-tile { aspect-ratio: 1; }
 .artbook-page .ab-grid.strip { grid-template-columns: 1fr; }
 .artbook-page .ab-grid.strip .ab-tile { background: #0a0612; cursor: zoom-in; }
 .artbook-page .ab-grid.strip .ab-tile img { object-fit: contain; height: auto; }
@@ -85,6 +88,16 @@
 
 /* ── PULL QUOTE between chapters ── */
 .artbook-page .ab-quote { max-width: 760px; margin: 30px auto 10px; padding: 0 24px; text-align: center; font-family: var(--font-heading); font-size: clamp(1.05rem, 3vw, 1.35rem); font-style: italic; font-weight: 500; letter-spacing: .5px; color: var(--purple-glow); line-height: 1.6; }
+
+/* ── THE BOOK ── */
+.artbook-page .ab-book { padding: 70px 24px 30px; }
+.artbook-page .ab-book-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; gap: 56px; padding: 44px; border: 1px solid var(--ab-border); background: linear-gradient(135deg, rgba(58,20,112,.25), rgba(5,3,8,.6)); }
+.artbook-page .ab-book-cover { width: 260px; flex-shrink: 0; aspect-ratio: 2 / 3; object-fit: cover; box-shadow: 0 0 40px rgba(139,47,214,.4), 0 20px 40px rgba(0,0,0,.6); border: 1px solid rgba(181,101,255,.35); }
+.artbook-page .ab-book-text { text-align: left; }
+.artbook-page .ab-book-text .ab-chapter-label { color: var(--magenta); }
+.artbook-page .ab-book-text .ab-chapter-title { font-size: clamp(1.2rem, 3vw, 1.7rem); letter-spacing: 2px; }
+.artbook-page .ab-book-text .ab-chapter-intro { margin-bottom: 26px; }
+.artbook-page .ab-book .action-row { justify-content: flex-start; }
 
 /* ── CLOSING ── */
 .artbook-page .ab-closing { padding: 40px 24px 90px; text-align: center; }
@@ -120,6 +133,10 @@ body.ab-locked { overflow: hidden; }
   .artbook-page .ab-grid.mosaic .ab-tile, .artbook-page .ab-grid.mosaic .ab-tile.wide { grid-column: auto; grid-row: auto; aspect-ratio: 16 / 9; }
   .artbook-page .ab-grid.portraits { grid-template-columns: 1fr 1fr; }
   .artbook-page .ab-tile-cap { display: none; }
+  .artbook-page .ab-book-inner { flex-direction: column; gap: 28px; padding: 28px 20px; text-align: center; }
+  .artbook-page .ab-book-cover { width: 200px; }
+  .artbook-page .ab-book-text { text-align: center; }
+  .artbook-page .ab-book .action-row { justify-content: center; }
   .ab-lightbox { padding: 64px 8px 20px; }
   .ab-lb-img { max-height: calc(100vh - 220px); }
   .ab-lb-prev, .ab-lb-next { top: auto; bottom: 18px; transform: none; }

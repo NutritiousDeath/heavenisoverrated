@@ -42,7 +42,7 @@
       <p class="ab-lede">A woman whose name was erased. A violet resonance nobody could explain. A red city that never stopped watching. These are the pictures of the signal that survived.</p>
       <div class="action-row">
         <a class="action-btn primary" href="#before">Open the book</a>
-        <a class="action-btn" href="about.html">Read her story</a>
+        <a class="action-btn" href="#book">Get the book</a>
       </div>
     </div>
   </section>
@@ -51,6 +51,24 @@
   <div class="signal-divider" aria-hidden="true"><svg viewBox="0 0 240 20"><path d="M0,10 L40,10 L48,2 L56,18 L64,10 L100,10 L108,4 L116,16 L124,10 L160,10 L168,2 L176,18 L184,10 L240,10"/></svg></div>
 
   <div id="abChapters"></div>
+
+  <section class="ab-book reveal" id="book" aria-labelledby="book-title">
+    <div class="ab-book-inner">
+      <img class="ab-book-cover" src="art/artbook/book-cover-thumb.webp" alt="AURA: The Signal That Survives, book cover" loading="lazy">
+      <div class="ab-book-text">
+        <p class="ab-chapter-label">The Art Book</p>
+        <h2 class="ab-chapter-title" id="book-title">AURA: The Signal That Survives</h2>
+        <p class="ab-chapter-intro">The full story in 38 pages: every image on this page plus the narration that ties them together, from the last New Year's Eve she remembers to the red city she falls through. A high-resolution PDF, yours to keep.</p>
+        <div class="action-row">
+          <!-- Buy button: hidden until STORE_URL is set in js/store.js. Price and zip for "pills-aura-book" are in worker/src/releases.js. -->
+          <a href="#" hidden data-buy="pills-aura-book" class="action-btn primary">
+            <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
+            Buy the Book
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="ab-closing reveal">
     <p class="signal-glitch signal-glitch-static" data-text="The signal survives.">The signal survives.</p>
@@ -86,7 +104,7 @@
 /* ─────────────────────────────────────────────
    ART BOOK DATA: edit text and order here.
    Images live in art/artbook/<file>.webp with a <file>-thumb.webp beside it.
-   layout:  mosaic | portraits | row | strip   (see css/artbook.css)
+   layout:  mosaic | portraits | squares | row | strip   (see css/artbook.css)
    size:    "wide" (mosaic only; spans 2x2)
    ───────────────────────────────────────────── */
 var BOOK = [
@@ -118,7 +136,20 @@ var BOOK = [
     ]
   },
   {
-    id: 'signal', num: 'II', label: 'Chapter II · Resonance', tone: 'signal',
+    id: 'last-memory', num: 'II', label: 'Chapter II · 3:33 AM', tone: 'signal',
+    title: 'The Last Memory',
+    intro: 'ATLAS classified her as a cognitive threat. No arrest. No trial. They came quietly, at night, while she slept. She only knew she kept waking at 3:33 in the morning, and that every time she reached out for help, nobody answered.',
+    groups: [
+      { layout: 'squares', items: [
+        { file: 'snow',        title: 'First Snow', text: 'Some nights were still hers. She held out her hand and let it fall.' },
+        { file: 'tinsel',      title: 'A Tree for One', text: 'Takeout on the floor, tinsel everywhere. She decorated anyway.' },
+        { file: 'window-wait', title: 'Nobody Comes', text: 'The phone stays face-up on the table. The chair stays empty.' },
+        { file: 'taken',       title: '3:33', text: 'They were gentle about it. They told her it was for her own good.' }
+      ]}
+    ]
+  },
+  {
+    id: 'signal', num: 'III', label: 'Chapter III · Resonance', tone: 'signal',
     title: 'Subject Aura',
     intro: 'The engineers had a word for the impossible violet resonance leaking through every fracture: an aura. The designation escaped the classified files and spread through the resistance in whispers. It is the only name she has left.',
     groups: [
@@ -141,7 +172,7 @@ var BOOK = [
     ]
   },
   {
-    id: 'atlas', num: 'III', label: 'Chapter III · Descent', tone: 'atlas',
+    id: 'atlas', num: 'IV', label: 'Chapter IV · Descent', tone: 'atlas',
     title: 'Above ATLAS',
     intro: 'A city lit red from end to end. Compliance on every screen, a drone on every corner. And one violet signal falling through all of it.',
     groups: [
@@ -275,5 +306,6 @@ hamburger.addEventListener('click', toggleNav);
 navOverlay.addEventListener('click', toggleNav);
 navLinks.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { if (navLinks.classList.contains('open')) toggleNav(); }); });
 </script>
+<script src="../js/store.js"></script>
 </body>
 </html>
